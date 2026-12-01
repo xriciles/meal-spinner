@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f1e8" />
+    <title>饭点幸运机 · 今天吃什么</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="饭点幸运机首页">
+          <span class="brand-mark">饭</span>
+          <span><strong>饭点幸运机</strong><small>MEAL SPINNER</small></span>
+        </a>
+        <button class="icon-button" id="open-editor" aria-label="编辑菜单" title="编辑三个转盘">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3m4 0h9M13 5v4M7 15v4" /></svg>
+        </button>
+      </header>
+
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> LUNCH, SORTED.</div>
+        <h1>今天这顿，<br /><em>交给好运气。</em></h1>
+        <p>一拉摇杆，三道菜刚好凑成一餐。</p>
+      </section>
+
+      <section class="machine" aria-label="三格随机选餐机">
+        <div class="machine-top"><span>DAILY SPECIAL</span><span class="machine-lights"><i></i><i></i><i></i></span></div>
+        <div class="reels" id="reels"></div>
+        <div class="machine-bottom"><span>✳ 今日随机搭配</span><span id="candidate-total">0 个候选</span></div>
+      </section>
+
+      <button class="pull-button" id="spin-button">
+        <span class="pull-icon" aria-hidden="true">↻</span>
+        <span class="pull-copy"><strong>拉下摇杆</strong><small>给我一个灵感</small></span>
+        <span class="pull-arrow" aria-hidden="true">↗</span>
+      </button>
+
+      <div class="hint"><span class="hint-icon">↗</span> 点任意菜名，查看食材和做法 <span class="hint-line"></span> <span class="saved-label"><i></i>已自动保存</span></div>
+      <footer>好好吃饭，其他交给运气。 <span>✳</span></footer>
+    </main>
+
+    <div class="overlay" id="editor-overlay" aria-hidden="true">
+      <section class="sheet editor-sheet" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-heading">
+          <div><div class="eyebrow">YOUR MENU, YOUR RULES</div><h2 id="editor-title">转盘内容管理</h2><p>每一格都可以放进你爱吃的。</p></div>
+          <button class="close-button" data-close="editor-overlay" aria-label="关闭">×</button>
+        </div>
+        <div class="editor-groups" id="editor-groups"></div>
+        <div class="sheet-footnote"><span>●</span> 修改会自动保存在这台设备</div>
+      </section>
+    </div>
+
+    <div class="overlay" id="food-overlay" aria-hidden="true">
+      <section class="sheet food-sheet" role="dialog" aria-modal="true" aria-labelledby="food-title">
+        <div class="sheet-grabber"></div>
+        <button class="close-button food-close" data-close="food-overlay" aria-label="关闭">×</button>
+        <div class="food-detail" id="food-detail"></div>
+      </section>
+    </div>
+
+    <div class="overlay" id="form-overlay" aria-hidden="true">
+      <section class="sheet form-sheet" role="dialog" aria-modal="true" aria-labelledby="form-title">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-heading"><div><div class="eyebrow" id="form-category-label">ADD TO YOUR MENU</div><h2 id="form-title">添加菜品</h2></div><button class="close-button" data-close="form-overlay" aria-label="关闭">×</button></div>
+        <form id="food-form">
+          <label>菜品名称<input name="name" required maxlength="30" placeholder="比如：香煎鸡腿" /></label>
+          <label>克重<input name="weight" maxlength="80" placeholder="比如：鸡腿肉 180 克" /></label>
+          <label>食材<textarea name="ingredients" rows="2" placeholder="食材和用量"></textarea></label>
+          <label>做法<textarea name="instructions" rows="4" placeholder="写下简单的烹饪步骤"></textarea></label>
+          <button class="save-button" type="submit">保存这道菜 <span>→</span></button>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
