@@ -1,7 +1,7 @@
 const categories = [
-  { id: 'staple', label: '主食', icon: '🍚', tint: '#f4e4b3', emoji: { '米饭': '🍚', '面条': '🍜', '烤红薯': '🍠', '馒头': '🥟' } },
-  { id: 'meat', label: '荤菜', icon: '🍗', tint: '#f0d0c4', emoji: { '番茄炒蛋': '🍳', '葱姜鸡腿': '🍗', '红烧肉': '🥩', '香煎三文鱼': '🐟' } },
-  { id: 'vegetable', label: '素菜', icon: '🥬', tint: '#dce5cf', emoji: { '蒜蓉西兰花': '🥦', '清炒青菜': '🥬', '凉拌黄瓜': '🥒', '香菇豆腐': '🍄' } },
+  { id: 'staple', label: 'Basic', icon: '🍚', tint: '#f4e4b3', emoji: { '米饭': '🍚', '面条': '🍜', '烤红薯': '🍠', '馒头': '🥟' } },
+  { id: 'meat', label: 'Meat', icon: '🍗', tint: '#f0d0c4', emoji: { '番茄炒蛋': '🍳', '葱姜鸡腿': '🍗', '红烧肉': '🥩', '香煎三文鱼': '🐟' } },
+  { id: 'vegetable', label: 'Vegetable', icon: '🥬', tint: '#dce5cf', emoji: { '蒜蓉西兰花': '🥦', '清炒青菜': '🥬', '凉拌黄瓜': '🥒', '香菇豆腐': '🍄' } },
 ];
 
 const newId = () => globalThis.crypto?.randomUUID?.() || `food-${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -48,17 +48,15 @@ function render() {
     const food = selection[category.id];
     const count = getFoods(category.id).length;
     return `<article class="reel" data-category="${category.id}">
-      <div class="reel-category">${category.icon} ${category.label}</div>
+      <div class="reel-category"><span class="reel-icon">${category.icon}</span> ${category.label}</div>
       <button class="reel-choice" data-detail="${food?.id || ''}" aria-label="${food ? `查看${esc(food.name)}详情` : '尚未添加候选'}">
         <span class="food-emoji">${food ? emojiFor(food) : '＋'}</span>
         <span class="food-name">${food ? esc(food.name) : '添加食物'}</span>
-        <span class="reel-count">${count} 个候选</span>
+          <span class="reel-count">${count} options.</span>
       </button>
-      <button class="reel-edit" data-edit="${category.id}">＋ 编辑候选</button>
+      <button class="reel-edit" data-edit="${category.id}">Edit</button>
     </article>`;
   }).join('');
-  const total = categories.reduce((sum, category) => sum + getFoods(category.id).length, 0);
-  $('#candidate-total').textContent = `${total} 个候选`;
   $('#reels').querySelectorAll('[data-detail]').forEach(button => button.addEventListener('click', () => showFood(button.dataset.detail)));
   $('#reels').querySelectorAll('[data-edit]').forEach(button => button.addEventListener('click', openEditor));
 }
@@ -148,20 +146,54 @@ $('#food-form').addEventListener('submit', event => {
   saveFoods(); render(); closeOverlay('form-overlay'); renderEditor(); showToast(existing ? '菜品已更新' : '新菜已加入转盘');
 });
 
-$('#spin-button').addEventListener('click', async event => {
+let isSpinning = false;
+async function spin() {
+  if (isSpinning) return;
   if (categories.some(category => getFoods(category.id).length === 0)) {
     showToast('先给三个转盘都添加候选菜'); openEditor(); return;
   }
-  const button = event.currentTarget;
-  button.disabled = true; $('#reels').classList.add('spinning');
+  isSpinning = true;
+  $('#spin-button').disabled = true;
+  $('#lever-button').classList.add('is-pulled');
+  $('#lever-button').setAttribute('aria-pressed', 'true');
+  $('#reels').classList.add('spinning');
   const rounds = 15;
   for (let turn = 0; turn < rounds; turn++) {
     for (const category of categories) selection[category.id] = getFoods(category.id)[Math.floor(Math.random() * getFoods(category.id).length)];
     render(); $('#reels').classList.add('spinning');
     await new Promise(resolve => setTimeout(resolve, 75 + turn * 8));
   }
-  $('#reels').classList.remove('spinning'); button.disabled = false;
+  $('#reels').classList.remove('spinning');
+  $('#spin-button').disabled = false;
+  $('#lever-button').classList.remove('is-pulled');
+  $('#lever-button').setAttribute('aria-pressed', 'false');
+  isSpinning = false;
   showToast('好啦，今晚就吃这个！');
+}
+$('#spin-button').addEventListener('click', spin);
+
+const lever = $('#lever-button');
+let leverStartY = null;
+let leverPulled = false;
+lever.addEventListener('pointerdown', event => {
+  if (isSpinning) return;
+  leverStartY = event.clientY;
+  leverPulled = false;
+  lever.setPointerCapture(event.pointerId);
 });
+lever.addEventListener('pointermove', event => {
+  if (leverStartY === null) return;
+  const distance = Math.max(0, Math.min(46, event.clientY - leverStartY));
+  lever.style.setProperty('--pull-y', `${distance}px`);
+  if (distance > 14 && !leverPulled) { leverPulled = true; spin(); }
+});
+lever.addEventListener('pointerup', () => {
+  if (leverStartY === null) return;
+  if (!leverPulled) spin();
+  leverStartY = null;
+  setTimeout(() => lever.style.removeProperty('--pull-y'), 180);
+});
+lever.addEventListener('pointercancel', () => { leverStartY = null; lever.style.removeProperty('--pull-y'); });
+lever.addEventListener('click', event => { if (event.detail === 0) spin(); });
 
 render();
