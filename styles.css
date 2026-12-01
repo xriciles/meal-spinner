@@ -33,3 +33,6 @@
 .lever-control.is-pulled .lever-shaft{transform:rotate(9deg)}
 footer{color:#8e806b;letter-spacing:.015em}
 @media(max-width:390px){.app-shell{padding-inline:16px}.machine-wrap{grid-template-columns:minmax(0,1fr) 37px;gap:6px}.lever-control{padding-inline:0}.reel-category{font-size:10px;padding-inline:2px}.reel-count{font-size:8px}.reel-edit{font-size:9px}}
+
+.icon-button{color:var(--tomato)}
+.icon-button:hover{background:#cbb493;color:#fff}
