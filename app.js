@@ -4,7 +4,7 @@ const categories = [
   { id: 'vegetable', label: 'Vegetable', icon: '🥬', tint: '#dce5cf', emoji: { '蒜蓉西兰花': '🥦', '清炒青菜': '🥬', '凉拌黄瓜': '🥒', '香菇豆腐': '🍄' } },
 ];
 
-const newId = () => globalThis.crypto?.randomUUID?.() || `food-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const foodEmojis = ['🍚', '🍙', '🍜', '🍞', '🥟', '🍠', '🥔', '🍛', '🍗', '🥩', '🍖', '🥓', '🥚', '🍳', '🐟', '🍤', '🥬', '🥦', '🥒', '🍅', '🥕', '🍆', '🍄', '🌽', '🥗', '🧄', '🧅'];  const newId = () => globalThis.crypto?.randomUUID?.() || `food-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
 const seedFoods = [
   { id: newId(), category: 'staple', name: '米饭', weight: '大米 100 克', ingredients: '大米 100 克，水适量', instructions: '淘洗大米，加水至合适刻度，按下煮饭键。' },
@@ -29,7 +29,7 @@ const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const getCategory = id => categories.find(category => category.id === id);
 const getFoods = category => foods.filter(food => food.category === category);
-const emojiFor = food => getCategory(food.category).emoji[food.name] || getCategory(food.category).icon;
+const emojiFor = food => food?.emoji || getCategory(food.category).emoji[food.name] || getCategory(food.category).icon;
 
 function loadFoods() {
   try {
@@ -91,7 +91,7 @@ function openFoodForm(category, id = null) {
   const food = id ? getFoodsById(id) : null;
   const form = $('#food-form');
   form.reset();
-  form.elements.name.value = food?.name || '';
+  form.elements.name.value = food?.name || ''; form.elements.emoji.value = food ? emojiFor(food) : getCategory(category).icon; renderEmojiPicker(form.elements.emoji.value);
   form.elements.weight.value = food?.weight || '';
   form.elements.ingredients.value = food?.ingredients || '';
   form.elements.instructions.value = food?.instructions || '';
@@ -102,7 +102,7 @@ function openFoodForm(category, id = null) {
   setTimeout(() => form.elements.name.focus(), 240);
 }
 
-function showFood(id) {
+function renderEmojiPicker(selectedEmoji) { $('#emoji-picker').innerHTML = foodEmojis.map(emoji => `<button class="emoji-option${emoji === selectedEmoji ? ' emoji-selected' : ''}" type="button" data-emoji="${emoji}" aria-label="选择 ${emoji}" aria-pressed="${emoji === selectedEmoji}">${emoji}</button>`).join(''); $('#emoji-picker').querySelectorAll('[data-emoji]').forEach(button => button.addEventListener('click', () => { $('#food-form').elements.emoji.value = button.dataset.emoji; renderEmojiPicker(button.dataset.emoji); })); } function showFood(id) {
   const food = getFoodsById(id);
   if (!food) return;
   const category = getCategory(food.category);
@@ -137,7 +137,7 @@ $('#food-form').addEventListener('submit', event => {
   const existing = editingFoodId ? getFoodsById(editingFoodId) : null;
   const food = {
     id: existing?.id || newId(), category: editingCategory,
-    name: form.elements.name.value.trim(), weight: form.elements.weight.value.trim(),
+    name: form.elements.name.value.trim(), emoji: form.elements.emoji.value || getCategory(editingCategory).icon, weight: form.elements.weight.value.trim(),
     ingredients: form.elements.ingredients.value.trim(), instructions: form.elements.instructions.value.trim(),
   };
   if (existing) foods = foods.map(item => item.id === existing.id ? food : item);
