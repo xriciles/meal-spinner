@@ -36,3 +36,22 @@ footer{color:#8e806b;letter-spacing:.015em}
 
 .icon-button{color:var(--tomato)}
 .icon-button:hover{background:#cbb493;color:#fff}
+
+/* Competition yellow palette and arcade lever reference */
+:root{--tomato:#f4c430;--tomato-dark:#bd8615}
+.machine-lights i,.machine-lights i:nth-child(2),.machine-lights i:nth-child(3){background:#f4c430;box-shadow:0 0 8px #f4c430}
+.reel{border-color:#f4c430!important}
+.reel-category,.reel:nth-child(1) .reel-category,.reel:nth-child(2) .reel-category,.reel:nth-child(3) .reel-category{background:#fff1bf}
+.reel-edit{color:#a77b13}
+.reel-edit:hover{color:#78570d}
+.pull-button{background:#f4c430;color:#29251c;box-shadow:0 5px 0 #bd8615,0 12px 22px #bd861530}
+.pull-button:hover{background:#ffda59;box-shadow:0 7px 0 #bd8615,0 15px 24px #bd861538}
+.pull-button:active{box-shadow:0 1px 0 #bd8615}
+.icon-button{color:#bd8615}
+.icon-button:hover{background:#f4c430;color:#29251c}
+.lever-track{height:144px;width:52px;transform:translateY(var(--pull-y,0));}
+.lever-shaft{left:22px;top:22px;width:9px;height:101px;border-radius:8px;background:linear-gradient(90deg,#54565a 0%,#f8fbff 18%,#858991 35%,#fff 52%,#6c7076 72%,#d9dce0 88%,#55585d 100%);box-shadow:1px 2px 5px #15151580;transform:rotate(-12deg);transform-origin:50% 90%;transition:transform .2s}
+.lever-handle{left:7px;top:0;width:39px;height:40px;border-radius:50%;background:radial-gradient(ellipse at 30% 22%,#ff8f89 0%,#f32a2e 26%,#c90017 70%,#77000d 100%);box-shadow:inset -5px -7px 9px #47000b80,inset 3px 3px 7px #fff9,0 4px 7px #20120f66;transition:transform .2s}
+.lever-base{width:48px;height:20px;border:2px solid #b4b6bb;border-radius:8px 8px 12px 12px;background:linear-gradient(100deg,#60646b,#f2f4f5 25%,#9da1a7 48%,#fafafa 62%,#62666d);box-shadow:0 5px 0 #55585d,0 8px 12px #26251f35;margin-top:-5px}
+.lever-control.is-pulled .lever-track{transform:translateY(19px)}
+.lever-control.is-pulled .lever-shaft{transform:rotate(9deg)}
