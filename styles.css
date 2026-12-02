@@ -45,4 +45,4 @@ footer{color:#8e806b;letter-spacing:.015em}
 
 /* The machine and NOW action share one centered width. */
 .machine-wrap{display:block}
-.machine{width:100%}
+.machine{width:100%}.emoji-field{border:0;padding:0;margin:0;min-width:0}.emoji-field legend{font-size:11px;font-weight:700;color:#5e6157;margin-bottom:7px}.emoji-picker{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;padding:2px}.emoji-option{height:38px;border:1px solid #e5dfd2;border-radius:10px;background:#fffdf8;font-size:21px;display:grid;place-items:center;transition:background .15s,border-color .15s,transform .15s}.emoji-option:hover{transform:translateY(-1px);border-color:#bd8615}.emoji-option.emoji-selected{background:#fff1bf;border:2px solid #f4c430;box-shadow:0 0 0 2px #f4c43030}.emoji-option:focus-visible{outline:2px solid #bd8615;outline-offset:2px}
