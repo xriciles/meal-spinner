@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f5f1e8" />
     <title>WhatoEat</title>
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <main class="app-shell">
@@ -58,7 +58,7 @@
         <div class="sheet-heading"><div><div class="eyebrow" id="form-category-label">ADD TO YOUR MENU</div><h2 id="form-title">添加菜品</h2></div><button class="close-button" data-close="form-overlay" aria-label="关闭">×</button></div>
         <form id="food-form">
           <label>菜品名称<input name="name" required maxlength="30" placeholder="比如：香煎鸡腿" /></label>
-          <label>克重<input name="weight" maxlength="80" placeholder="比如：鸡腿肉 180 克" /></label>
+          <fieldset class="emoji-field"><legend>食品图标</legend><input name="emoji" type="hidden" value="🍚" /><div class="emoji-picker" id="emoji-picker"></div></fieldset> <label>克重<input name="weight" maxlength="80" placeholder="比如：鸡腿肉 180 克" /></label>
           <label>食材<textarea name="ingredients" rows="2" placeholder="食材和用量"></textarea></label>
           <label>做法<textarea name="instructions" rows="4" placeholder="写下简单的烹饪步骤"></textarea></label>
           <button class="save-button" type="submit">保存这道菜 <span>→</span></button>
@@ -67,6 +67,6 @@
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=3"></script>
+    <script src="app.js?v=4"></script>
   </body>
 </html>
