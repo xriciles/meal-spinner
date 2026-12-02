@@ -154,8 +154,6 @@ async function spin() {
   }
   isSpinning = true;
   $('#spin-button').disabled = true;
-  $('#lever-button').classList.add('is-pulled');
-  $('#lever-button').setAttribute('aria-pressed', 'true');
   $('#reels').classList.add('spinning');
   const rounds = 15;
   for (let turn = 0; turn < rounds; turn++) {
@@ -165,35 +163,10 @@ async function spin() {
   }
   $('#reels').classList.remove('spinning');
   $('#spin-button').disabled = false;
-  $('#lever-button').classList.remove('is-pulled');
-  $('#lever-button').setAttribute('aria-pressed', 'false');
   isSpinning = false;
   showToast('好啦，今晚就吃这个！');
 }
 $('#spin-button').addEventListener('click', spin);
 
-const lever = $('#lever-button');
-let leverStartY = null;
-let leverPulled = false;
-lever.addEventListener('pointerdown', event => {
-  if (isSpinning) return;
-  leverStartY = event.clientY;
-  leverPulled = false;
-  lever.setPointerCapture(event.pointerId);
-});
-lever.addEventListener('pointermove', event => {
-  if (leverStartY === null) return;
-  const distance = Math.max(0, Math.min(46, event.clientY - leverStartY));
-  lever.style.setProperty('--pull-y', `${distance}px`);
-  if (distance > 14 && !leverPulled) { leverPulled = true; spin(); }
-});
-lever.addEventListener('pointerup', () => {
-  if (leverStartY === null) return;
-  if (!leverPulled) spin();
-  leverStartY = null;
-  setTimeout(() => lever.style.removeProperty('--pull-y'), 180);
-});
-lever.addEventListener('pointercancel', () => { leverStartY = null; lever.style.removeProperty('--pull-y'); });
-lever.addEventListener('click', event => { if (event.detail === 0) spin(); });
 
 render();

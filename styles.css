@@ -12,7 +12,7 @@
 .brand{font-size:18px;letter-spacing:-.03em}
 .intro{padding:42px 0 25px}
 .intro h1{font-family:var(--sans);font-size:clamp(34px,9vw,48px);letter-spacing:-.07em;margin:0;color:var(--ink)}
-.machine-wrap{display:grid;grid-template-columns:minmax(0,1fr) 45px;gap:9px;align-items:stretch}
+.machine-wrap{display:block}
 .machine{min-width:0}
 .machine-lights i,.machine-lights i:nth-child(2),.machine-lights i:nth-child(3){background:var(--tomato);box-shadow:0 0 8px #cbb493}
 .reel{border-color:#cbb493!important}
@@ -24,15 +24,8 @@
 .pull-button:hover{background:#d5bea0;box-shadow:0 7px 0 var(--tomato-dark),0 15px 24px #a98f6f38}
 .pull-button:active{box-shadow:0 1px 0 var(--tomato-dark)}
 .pull-copy strong{font:500 13px var(--mono);letter-spacing:.2em}
-.lever-control{border:0;background:transparent;padding:0 4px;display:flex;flex-direction:column;justify-content:center;align-items:center;touch-action:none;position:relative;min-height:100%;color:var(--tomato)}
-.lever-track{height:144px;width:36px;position:relative;display:block;transform:translateY(var(--pull-y,0));transition:transform .14s ease-out}
-.lever-shaft{position:absolute;left:15px;top:14px;width:7px;height:100px;border-radius:8px;background:linear-gradient(90deg,#a58b6b,#e1c8a5 48%,#b39a79);box-shadow:1px 2px 4px #26251f45;transform:rotate(-12deg);transform-origin:50% 90%;transition:transform .2s}
-.lever-handle{position:absolute;left:5px;top:4px;width:27px;height:31px;border-radius:11px 11px 8px 8px;background:linear-gradient(135deg,#ddc5a4,#b99d78);box-shadow:0 3px 5px #26251f40,inset 0 1px 1px #fff8;transition:transform .2s}
-.lever-base{width:40px;height:17px;border-radius:6px 6px 10px 10px;background:linear-gradient(#dfc8a8,#a98f6f);box-shadow:0 4px 0 #867253,0 7px 10px #26251f20;margin-top:-5px}
-.lever-control.is-pulled .lever-track{transform:translateY(19px)}
-.lever-control.is-pulled .lever-shaft{transform:rotate(9deg)}
 footer{color:#8e806b;letter-spacing:.015em}
-@media(max-width:390px){.app-shell{padding-inline:16px}.machine-wrap{grid-template-columns:minmax(0,1fr) 37px;gap:6px}.lever-control{padding-inline:0}.reel-category{font-size:10px;padding-inline:2px}.reel-count{font-size:8px}.reel-edit{font-size:9px}}
+@media(max-width:390px){.app-shell{padding-inline:16px}.reel-category{font-size:10px;padding-inline:2px}.reel-count{font-size:8px}.reel-edit{font-size:9px}}
 
 .icon-button{color:var(--tomato)}
 .icon-button:hover{background:#cbb493;color:#fff}
@@ -49,9 +42,7 @@ footer{color:#8e806b;letter-spacing:.015em}
 .pull-button:active{box-shadow:0 1px 0 #bd8615}
 .icon-button{color:#bd8615}
 .icon-button:hover{background:#f4c430;color:#29251c}
-.lever-track{height:144px;width:52px;transform:translateY(var(--pull-y,0));}
-.lever-shaft{left:22px;top:22px;width:9px;height:101px;border-radius:8px;background:linear-gradient(90deg,#54565a 0%,#f8fbff 18%,#858991 35%,#fff 52%,#6c7076 72%,#d9dce0 88%,#55585d 100%);box-shadow:1px 2px 5px #15151580;transform:rotate(-12deg);transform-origin:50% 90%;transition:transform .2s}
-.lever-handle{left:7px;top:0;width:39px;height:40px;border-radius:50%;background:radial-gradient(ellipse at 30% 22%,#ff8f89 0%,#f32a2e 26%,#c90017 70%,#77000d 100%);box-shadow:inset -5px -7px 9px #47000b80,inset 3px 3px 7px #fff9,0 4px 7px #20120f66;transition:transform .2s}
-.lever-base{width:48px;height:20px;border:2px solid #b4b6bb;border-radius:8px 8px 12px 12px;background:linear-gradient(100deg,#60646b,#f2f4f5 25%,#9da1a7 48%,#fafafa 62%,#62666d);box-shadow:0 5px 0 #55585d,0 8px 12px #26251f35;margin-top:-5px}
-.lever-control.is-pulled .lever-track{transform:translateY(19px)}
-.lever-control.is-pulled .lever-shaft{transform:rotate(9deg)}
+
+/* The machine and NOW action share one centered width. */
+.machine-wrap{display:block}
+.machine{width:100%}
