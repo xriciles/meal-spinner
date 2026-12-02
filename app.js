@@ -142,7 +142,7 @@ $('#food-form').addEventListener('submit', event => {
   };
   if (existing) foods = foods.map(item => item.id === existing.id ? food : item);
   else foods.push(food);
-  if (selection[food.category]?.id === food.id || !selection[food.category]) selection[food.category] = food;
+  if (!existing || selection[food.category]?.id === food.id || !selection[food.category]) selection[food.category] = food;
   saveFoods(); render(); closeOverlay('form-overlay'); renderEditor(); showToast(existing ? '菜品已更新' : '新菜已加入转盘');
 });
 
